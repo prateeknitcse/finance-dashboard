@@ -1,0 +1,142 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    box-sizing: border-box;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply font-body bg-ink-50 text-ink-800 antialiased;
+    transition: background-color 0.3s ease, color 0.3s ease;
+  }
+
+  .dark body {
+    @apply bg-ink-900 text-ink-100;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-display;
+  }
+}
+
+@layer components {
+  .card {
+    @apply bg-white rounded-2xl shadow-card border border-ink-100/60 p-6;
+    transition: box-shadow 0.2s ease;
+  }
+
+  .dark .card {
+    @apply bg-ink-800 border-ink-700/60 shadow-card-dark;
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-emerald-500 text-white font-medium text-sm
+           hover:bg-emerald-600 active:scale-95 transition-all duration-150;
+  }
+
+  .btn-secondary {
+    @apply inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-ink-100 text-ink-700 font-medium text-sm
+           hover:bg-ink-200 active:scale-95 transition-all duration-150;
+  }
+
+  .dark .btn-secondary {
+    @apply bg-ink-700 text-ink-200 hover:bg-ink-600;
+  }
+
+  .btn-danger {
+    @apply inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-rose-50 text-rose-600 font-medium text-xs
+           hover:bg-rose-100 active:scale-95 transition-all duration-150;
+  }
+
+  .dark .btn-danger {
+    @apply bg-rose-900/30 text-rose-400 hover:bg-rose-900/50;
+  }
+
+  .input {
+    @apply w-full px-4 py-2.5 rounded-xl border border-ink-200 bg-white text-ink-800 text-sm
+           focus:outline-none focus:ring-2 focus:ring-emerald-500/30 focus:border-emerald-500
+           placeholder:text-ink-300 transition-all duration-150;
+  }
+
+  .dark .input {
+    @apply bg-ink-700 border-ink-600 text-ink-100 placeholder:text-ink-500;
+  }
+
+  .select {
+    @apply w-full px-4 py-2.5 rounded-xl border border-ink-200 bg-white text-ink-800 text-sm
+           focus:outline-none focus:ring-2 focus:ring-emerald-500/30 focus:border-emerald-500
+           transition-all duration-150 cursor-pointer;
+  }
+
+  .dark .select {
+    @apply bg-ink-700 border-ink-600 text-ink-100;
+  }
+
+  .badge-income {
+    @apply inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-medium
+           bg-emerald-50 text-emerald-700;
+  }
+
+  .dark .badge-income {
+    @apply bg-emerald-900/30 text-emerald-400;
+  }
+
+  .badge-expense {
+    @apply inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-medium
+           bg-rose-50 text-rose-700;
+  }
+
+  .dark .badge-expense {
+    @apply bg-rose-900/30 text-rose-400;
+  }
+
+  .label {
+    @apply block text-xs font-medium text-ink-500 mb-1.5 uppercase tracking-wider;
+  }
+
+  .dark .label {
+    @apply text-ink-400;
+  }
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  @apply bg-transparent;
+}
+::-webkit-scrollbar-thumb {
+  @apply bg-ink-200 rounded-full;
+}
+.dark ::-webkit-scrollbar-thumb {
+  @apply bg-ink-600;
+}
+
+/* Recharts overrides */
+.recharts-tooltip-wrapper {
+  outline: none !important;
+}
+
+/* Animation utilities */
+.animate-in {
+  animation: slideUp 0.4s ease forwards;
+}
+
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(12px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.stagger-1 { animation-delay: 0.05s; }
+.stagger-2 { animation-delay: 0.1s; }
+.stagger-3 { animation-delay: 0.15s; }
+.stagger-4 { animation-delay: 0.2s; }
+.stagger-5 { animation-delay: 0.25s; }
